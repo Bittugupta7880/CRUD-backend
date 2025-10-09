@@ -13,6 +13,9 @@ app.use(cors({
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
+app.use(cors({
+  origin: "*"
+}));
 // ✅ Parse JSON
 app.use(express.json());
 
