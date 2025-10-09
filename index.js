@@ -6,12 +6,24 @@ const cors = require("cors");
 
 const enquryrouter = require("./App/routes/userEnquiryRouter");
 
-// ✅ Enable CORS for both localhost (dev) and deployed frontend
+// ✅ Allowed origins (local + deployed frontend)
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://crud-revision.onrender.com"
+];
+
+// ✅ Enable CORS dynamically
 app.use(cors({
-  origin: [
-    "http://localhost:5173",               // local dev
-    "https://crud-revision.onrender.com"  // deployed frontend
-  ],
+  origin: function(origin, callback) {
+    // allow requests with no origin (Postman, curl, etc.)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) === -1) {
+      const msg = "CORS policy does not allow this origin.";
+      return callback(new Error(msg), false);
+    }
+    return callback(null, true);
+  },
   methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
